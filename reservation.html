@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Reservation | Golden Taste</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header class="header">
+        <div class="container">
+            <a href="index.html" class="logo"><span>Golden Taste</span></a>
+            <nav class="navbar">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="menu.html">Menu</a></li>
+                    <li><a href="reservation.html" class="active">Reservation</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <section class="reservation_hero">
+        <div class="hero_content">
+            <p>BOOK YOUR TABLE</p>
+            <h1>Make a <span>Reservation</span></h1>
+            <p>Enjoy delicious food and unforgettable moments.</p>
+        </div>
+    </section>
+
+    <section class="reservation_section">
+        <div class="container">
+            <div class="reservation_heading">
+                <h2>Reserve Your Table</h2>
+                <p>Fill in the Form below to book your table.</p>
+            </div>
+            <div class="reservation_box">
+                <form action="#" method="post">
+                    <div class="form_group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" name="name" placeholder="Enter your name required">
+                    </div>
+                    <div class="form_group">
+                        <label for="email">Email Address></label>
+                        <input type="email" id="email" name="email" placeholder="Enter your email required">
+                    </div>
+                    <div class="form_group">
+                        <label for="phone">Phone Number</label>
+                        <input type="tel" id="phone" name="phone" placeholder="Enter your phone number required">
+                    </div>
+                    <div class="form_group">
+                        <label for="guests">Number of Guests</label>
+                        <select name="guests" id="guests" required>
+                            <option value="">Select Guests</option>
+                            <option value="1">1 Person</option>
+                            <option value="2">2 People</option>
+                            <option value="3">3 People</option>
+                            <option value="4">4 People</option>
+                            <option value="5">5 People</option>
+                            <option value="6">6 People</option>
+                            <option value="7">7 People</option>
+                            <option value="8">8 People</option>
+                        </select>
+                    </div>
+                    <div class="form_group">
+                        <label for="dete">Reservation Data</label>
+                        <input type="date" id="date" name="date" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="time">Reservation Time</label>
+                        <input type="time" id="time" name="time" required>
+                    </div>
+                    <div class="form_group">
+                        <label for="message">Special Required</label>
+                        <textarea name="message" id="message" rows="5" placeholder="Write your special request..."></textarea>
+                    </div>
+                    <button type="submit" class="but">Book A Table</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <section class="reservation_info">
+        <div class="container">
+            <h2>Why Choose Golden Taste?</h2>
+            <div class="info_cards">
+                <div class="info_card">
+                    <h3>Fresh Food</h3>
+                    <p>We serve fresh and delicious meals every day.</p>
+                </div>
+                <div class="info_card">
+                    <h3>Best Service</h3>
+                    <p>Our team is always ready to serve you.</p>
+                </div>
+                <div class="info_card">
+                    <h3>Lovely Atmosphere</h3>
+                    <p>Enjoy a beautiful and comfortable dining experience.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer">
+        <div class="container">
+            <h2>Golden Taste</h2>
+            <p>Delicious Food, Happy Moments.</p>
+            <p>&copy;2026 Golden Taste. All Rights Reserved.</p>
+        </div>
+    </footer>
+    <script src="js/script.js"></script>
+</body>
+</html>
