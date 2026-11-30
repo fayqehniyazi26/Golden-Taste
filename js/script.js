@@ -44,15 +44,17 @@
 
     function saveCart() {
         if (!storageAvailable) {
-            return;
+            return false;
         }
 
         try {
             window.localStorage.setItem(cartStorageKey, JSON.stringify(cart));
+            return true;
         } catch (error) {
             storageAvailable = false;
             setCartStatus("Cart storage is unavailable. Changes will only last for this visit.");
             console.error("Could not save the cart.", error);
+            return false;
         }
     }
 
@@ -99,8 +101,8 @@
             removeButton.setAttribute("aria-label", `Remove ${item.name} from cart`);
             removeButton.addEventListener("click", () => {
                 cart.splice(index, 1);
-                saveCart();
-                setCartStatus(`${item.name} removed from your cart.`);
+                const saved = saveCart();
+                setCartStatus(saved ? `${item.name} removed from your cart.` : "Cart changed, but couldn't be saved for your next visit.");
                 renderCart();
             });
 
@@ -147,8 +149,8 @@
                 cart.push({ name, price, quantity: 1 });
             }
 
-            saveCart();
-            setCartStatus(`${name} added to your cart.`);
+            const saved = saveCart();
+            setCartStatus(saved ? `${name} added to your cart.` : "Item added, but the cart couldn't be saved for your next visit.");
             renderCart();
         });
     });
@@ -164,8 +166,8 @@
     if (cartClear) {
         cartClear.addEventListener("click", () => {
             cart = [];
-            saveCart();
-            setCartStatus("Your cart has been cleared.");
+            const saved = saveCart();
+            setCartStatus(saved ? "Your cart has been cleared." : "Cart cleared for this visit, but the change couldn't be saved.");
             renderCart();
         });
     }
@@ -175,7 +177,16 @@
         const linkPage = new URL(link.href, window.location.href).pathname.split("/").pop();
         if (linkPage === currentPage) {
             link.classList.add("active");
+            link.setAttribute("aria-current", "page");
         }
+    });
+
+    document.querySelectorAll("form[data-static-form]").forEach((form) => {
+        form.addEventListener("submit", (event) => {
+            event.preventDefault();
+            const status = form.querySelector(".form_status");
+            status.textContent = "This demo form isn't connected to a service, so your request hasn't been sent.";
+        });
     });
 
     const reservationDate = document.querySelector('input[type="date"]');

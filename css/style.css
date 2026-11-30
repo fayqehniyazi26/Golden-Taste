@@ -30,6 +30,15 @@ a {
     text-decoration: none;
 }
 
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+    outline: 3px solid var(--gold-light);
+    outline-offset: 3px;
+}
+
 img {
     display: block;
     max-width: 100%;
@@ -457,11 +466,11 @@ section.contact_hero {
     object-fit: cover;
 }
 
-.Story_content h2 {
+.story_content h2 {
     text-align: left;
 }
 
-.Story_content > p:not(.subtitle) {
+.story_content > p:not(.subtitle) {
     margin: 14px 0;
     color: var(--muted);
 }
@@ -543,6 +552,13 @@ section.contact_hero {
     min-height: 1.5em;
     margin: 8px 0 12px !important;
     color: var(--gold-light) !important;
+    font-size: 14px;
+}
+
+.form_status {
+    grid-column: 1 / -1;
+    min-height: 1.5em;
+    color: var(--gold-light);
     font-size: 14px;
 }
 

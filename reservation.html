@@ -19,6 +19,7 @@
                     <li><a href="contact.html">Contact</a></li>
                 </ul>
             </nav>
+            <a href="menu.html" class="order_btn">Order Now <span class="cart-count" data-cart-count aria-live="polite">0</span></a>
         </div>
     </header>
 
@@ -34,10 +35,10 @@
         <div class="container">
             <div class="reservation_heading">
                 <h2>Reserve Your Table</h2>
-                <p>Fill in the Form below to book your table.</p>
+                <p>Fill in the form below to request a table.</p>
             </div>
             <div class="reservation_box">
-                <form action="#" method="post">
+                <form action="#" method="post" data-static-form>
                     <div class="form_group">
                         <label for="name">Full Name</label>
                         <input type="text" id="name" name="name" placeholder="Enter your name" required>
@@ -73,10 +74,11 @@
                         <input type="time" id="time" name="time" required>
                     </div>
                     <div class="form_group">
-                        <label for="message">Special Required</label>
+                        <label for="message">Special Requests</label>
                         <textarea name="message" id="message" rows="5" placeholder="Write your special request..."></textarea>
                     </div>
                     <button type="submit" class="but">Book A Table</button>
+                    <p class="form_status" role="status" aria-live="polite"></p>
                 </form>
             </div>
         </div>

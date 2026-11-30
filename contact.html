@@ -19,6 +19,7 @@
                     <li><a href="contact.html" class="active">Contact</a></li>
                 </ul>
             </nav>
+            <a href="menu.html" class="order_btn">Order Now <span class="cart-count" data-cart-count aria-live="polite">0</span></a>
         </div>
     </header>
 
@@ -26,19 +27,19 @@
         <div class="hero_contact">
             <p>GET IN TOUCH</p>
             <h1>Contact <span>Us</span></h1>
-            <p>We would love to hear form you.</p>
+            <p>We would love to hear from you.</p>
         </div>
     </section>
     <section class="contact_section">
         <div class="container">
             <div class="contact_heading">
                 <h2>Get In Touch With Us</h2>
-                <p>Heve a question? Contact us anytime.</p>
+                <p>Have a question? Contact us anytime.</p>
             </div>
             <div class="contact_info">
                 <div class="contact_card">
                     <h3>Our Address</h3>
-                    <p>Herat, Afganistan</p>
+                    <p>Herat, Afghanistan</p>
                 </div>
                 <div class="contact_card">
                     <h3>Phone Number</h3>
@@ -49,8 +50,8 @@
                     <p>info@goldentaste.com</p>
                 </div>
                 <div class="contact_card">
-                    <h3>Openin Hours</h3>
-                    <p>Every Day: 9;00 AM - 10;00 PM</p>
+                    <h3>Opening Hours</h3>
+                    <p>Every day: 9:00 AM - 10:00 PM</p>
                 </div>
             </div>
         </div>
@@ -62,7 +63,7 @@
                 <h2>Send Us A Message</h2>
                 <p>We are happy to answer your questions.</p>
             </div>
-            <form action="#" class="contact_form" method="post">
+            <form action="#" class="contact_form" method="post" data-static-form>
                 <div class="form_group">
                     <label for="contact_name">Your Name</label>
                     <input type="text" id="contact_name" name="name" placeholder="Enter your name" required>
@@ -80,6 +81,7 @@
                     <textarea name="message" id="contact_message" rows="6" placeholder="Write your message here..." required></textarea>
                 </div>
                 <button type="submit" class="but">Send Message</button>
+                <p class="form_status" role="status" aria-live="polite"></p>
             </form>
         </div>
     </section>
