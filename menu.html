@@ -13,11 +13,11 @@
             <ul class="nav links">
                 <li><a href="index.html">Home</a></li>
                 <li><a href="about.html">About</a></li>
-                <li><a href="menu.html">Menu</a></li>
+                <li><a href="menu.html" class="active">Menu</a></li>
                 <li><a href="reservation.html">Reservation</a></li>
                 <li><a href="contact.html">Contact</a></li>
             </ul>
-            <a href="menu.html" class="order_btn">Order Now</a>
+            <a href="menu.html" class="order_btn">Order Now <span class="cart-count" data-cart-count aria-live="polite">0</span></a>
         </nav>
     </header>
 
@@ -35,66 +35,65 @@
             <h2>Explore Our Menu</h2>
         </div>
         <div class="menu_categories">
-            <button class="category_btn active">All</button>
-            <button class="category_btn">Breakfast</button>
-            <button class="category_btn">Lunch</button>
-            <button class="category_btn">Dinner</button>
-            <button class="category_btn">Desserts</button>
-            <button class="category_btn">Drinks</button>
+            <button class="category_btn active" type="button" data-filter="all" aria-pressed="true">All</button>
+            <button class="category_btn" type="button" data-filter="mains" aria-pressed="false">Mains</button>
+            <button class="category_btn" type="button" data-filter="sides" aria-pressed="false">Sides</button>
+            <button class="category_btn" type="button" data-filter="desserts" aria-pressed="false">Desserts</button>
+            <button class="category_btn" type="button" data-filter="drinks" aria-pressed="false">Drinks</button>
         </div>
         <div class="menu_container">
-            <div class="menu_card">
+            <div class="menu_card" data-category="mains">
                 <img src="img/burger.jpg" alt="Special Burger">
                 <div class="menu_card_content">
                     <h3>Special Burger</h3>
                     <p>Fresh burger with cheese and special sauce.</p>
                     <span class="price">$12.00</span>
-                    <button class="add_cart">Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
-            <div class="menu_card">
+            <div class="menu_card" data-category="mains">
                 <img src="img/pizza.jpg" alt="Italian Pizza">
                 <div class="menu_card_content">
                     <h3>Italian Pizza</h3>
                     <p>Delicious pizza with cheese and fresh toppings.</p>
                     <span class="price">$15.00</span>
-                    <button class="add_cart">Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
-            <div class="menu_card">
+            <div class="menu_card" data-category="mains">
                 <img src="img/grilled-chicken.jpg" alt="Grilled Chicken">
                 <div class="menu_card_content">
                     <h3>Grilled Chicken</h3>
                     <p>Juicy grilled chicken with fresh vegetables.</p>
                     <span class="price">$18.00</span>
-                    <button class="add_cart"> Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
-            <div class="menu_card">
+            <div class="menu_card" data-category="sides">
                 <img src="img/fries.jpg" alt="French Fries">
                 <div class="menu_card_content">
                     <h3>French Fries</h3>
                     <p>Crispy golden french fries.</p>
                     <span class="price">$6.00</span>
-                    <button class="add_cart"> Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
-            <div class="menu_card">
+            <div class="menu_card" data-category="desserts">
                 <img src="img/chocolate-cake.jpg" alt="Chocolate Cake">
                 <div class="menu_card_content">
                     <h3>Chocolate Cake</h3>
                     <p>Rich chocolate cake with cream.</p>
                     <span class="price">$8.00</span>
-                    <button class="add_cart"> Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
-            <div class="menu_card">
+            <div class="menu_card" data-category="drinks">
                 <img src="img/fresh-juice.jpg" alt="Fresh Juice">
                 <div class="menu_card_content">
                     <h3>Fresh Juice</h3>
                     <p>Fresh orange juice made daily.</p>
                     <span class="price">$5.00</span>
-                    <button class="add_cart"> Add to Cart</button>
+                    <button class="add_cart" type="button">Add to Cart</button>
                 </div>
             </div>
         </div>
@@ -103,7 +102,16 @@
     <section class="menu_cta">
         <h2>Hungry? Order Your Favorite Food!</h2>
         <p>Enjoy delicious meals from Golden Taste.</p>
-        <a href="cart.html" class="order_btn">View Your Cart</a>
+        <button type="button" class="order_btn" id="cart-toggle" aria-expanded="false" aria-controls="cart-summary">
+            View Your Cart <span class="cart-count" data-cart-count aria-live="polite">0</span>
+        </button>
+        <div class="cart_summary" id="cart-summary" hidden>
+            <h3>Your Cart</h3>
+            <div id="cart-items"></div>
+            <p class="cart_total">Total: <span id="cart-total">$0.00</span></p>
+            <p class="cart_status" id="cart-status" role="status" aria-live="polite"></p>
+            <button type="button" class="cart_clear" id="cart-clear">Clear Cart</button>
+        </div>
     </section>
 
     <footer class="footer">
